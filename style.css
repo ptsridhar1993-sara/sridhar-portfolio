@@ -1981,4 +1981,73 @@ section {
     scroll-margin-top: 80px;
 }
 
+/* ===== FULL DARK PREMIUM THEME ===== */
+
+body {
+    background: #111514 !important;
+    color: #F2EFEA;
+}
+
+/* Remove all light backgrounds */
+
+.about,
+.skills {
+    background: #111514 !important;
+    color: #F2EFEA !important;
+}
+
+/* Headings */
+
+.about h2,
+.skills h2 {
+    color: #F2EFEA !important;
+}
+
+.about h2 em,
+.skills h2 em {
+    color: #BCE034 !important;
+}
+
+/* About content */
+
+.about-content,
+.about-content .lead {
+    color: #F2EFEA !important;
+}
+
+/* Statistics */
+
+.about-facts {
+    border-color: #444 !important;
+}
+
+.about-facts strong {
+    color: #BCE034 !important;
+}
+
+/* Skills cards */
+
+.skill-block {
+    background: #202521 !important;
+    color: #F2EFEA !important;
+    border-bottom: 4px solid #BCE034 !important;
+}
+
+/* Contact */
+
+.contact-panel {
+    background: #BCE034 !important;
+    color: #111514 !important;
+}
+
+/* All sections */
+
+.site-header,
+.hero,
+.work,
+.contact,
+.site-footer {
+    background-color: #111514 !important;
+}
+
 
