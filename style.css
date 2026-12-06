@@ -1,14 +1,16 @@
 /* Sridhar Portfolio — classic typography meets a modern editorial layout */
+
 :root {
-  --charcoal: #171717;
-  --green: #39c95a;
-  --crimson: #A31C1b;
-  --paper: #f2f0e9;
-  --muted: #aaa9a2;
-  --line: rgba(242,240,233,.16);
-  --serif: "Playfair Display", Georgia, serif;
-  --sans: "DM Sans", Arial, sans-serif;
+    --charcoal: #111514;
+    --green: #BCE034;
+    --crimson: #A31C1B;
+    --cream: #F2EFEA;
+    --white: #FFFFFF;
+
+    --muted: #A7AAA3;
+    --line: rgba(255,255,255,0.15);
 }
+
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body { margin: 0; background: var(--charcoal); color: var(--paper); font-family: var(--sans); }
@@ -1806,5 +1808,63 @@ h2 em {
     }
 }
 
+
+/* REFERENCE IMAGE COLOUR OVERRIDE */
+
+body {
+    background: #111514 !important;
+    color: #FFFFFF;
+}
+
+.site-header,
+.hero,
+.work,
+.contact,
+.site-footer {
+    background-color: #111514 !important;
+}
+
+.about,
+.skills {
+    background-color: #F2EFEA !important;
+    color: #111514 !important;
+}
+
+.hero h1 em,
+.section-heading h2 em {
+    color: #BCE034 !important;
+}
+
+.eyebrow {
+    color: #BCE034 !important;
+}
+
+.button-green,
+.nav-contact,
+.hero-stamp {
+    background: #BCE034 !important;
+    color: #111514 !important;
+}
+
+.skill-block {
+    background: #111514 !important;
+    color: #FFFFFF !important;
+    border-bottom-color: #BCE034 !important;
+}
+
+.contact-panel {
+    background: #BCE034 !important;
+    color: #111514 !important;
+}
+
+.project-card {
+    background: #111514 !important;
+}
+
+.filter-btn.active {
+    background: #BCE034 !important;
+    color: #111514 !important;
+    border-color: #BCE034 !important;
+}
 
 
