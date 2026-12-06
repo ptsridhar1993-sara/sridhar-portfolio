@@ -340,4 +340,414 @@ html {
 }
 
 
+/* =========================================
+   SRIDHAR PORTFOLIO
+   PREMIUM EDITORIAL DESIGN
+========================================= */
+
+:root {
+    --charcoal: #171717;
+    --green: #39c95a;
+    --crimson: #A31C1B;
+    --cream: #F2F0E9;
+    --white: #FFFFFF;
+}
+
+/* GLOBAL */
+
+body {
+    background: var(--charcoal);
+    color: var(--white);
+    font-family: Arial, sans-serif;
+}
+
+.section-pad {
+    padding: 100px 7%;
+}
+
+.eyebrow {
+    color: var(--green);
+    letter-spacing: 4px;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.section-heading h2 {
+    font-size: clamp(42px, 6vw, 85px);
+    line-height: 0.98;
+    letter-spacing: -3px;
+    text-transform: uppercase;
+}
+
+.section-heading h2 em {
+    color: var(--green);
+    font-style: normal;
+}
+
+/* HEADER */
+
+.site-header {
+    background: var(--charcoal);
+    border-bottom: 1px solid #393939;
+}
+
+.brand {
+    letter-spacing: 2px;
+}
+
+.brand-mark {
+    border-radius: 0;
+    background: var(--green);
+}
+
+/* HERO */
+
+.hero {
+    min-height: 750px;
+    background: var(--charcoal);
+    padding-top: 80px;
+    padding-bottom: 80px;
+}
+
+.hero h1 {
+    font-family: Arial, sans-serif;
+    font-size: clamp(65px, 8vw, 115px);
+    font-weight: 900;
+    line-height: 0.88;
+    letter-spacing: -5px;
+    text-transform: uppercase;
+}
+
+.hero h1 em {
+    color: var(--green);
+}
+
+.hero-intro {
+    color: #d1d1d1;
+    font-size: 15px;
+    max-width: 420px;
+}
+
+.hero-frame {
+    border: 0;
+    border-radius: 0;
+    box-shadow: 15px 15px 0 var(--green);
+}
+
+.hero-stamp {
+    border-radius: 0;
+    background: var(--green);
+}
+
+/* ABOUT */
+
+.about {
+    background: var(--cream);
+    color: var(--charcoal);
+}
+
+.about .section-heading h2 em {
+    color: var(--crimson);
+}
+
+.about .eyebrow {
+    color: var(--crimson);
+}
+
+.about-grid {
+    gap: 65px;
+}
+
+.profile-image {
+    background: var(--charcoal);
+    border: 8px solid var(--charcoal);
+}
+
+.about-content .lead {
+    font-size: 27px;
+    line-height: 1.4;
+}
+
+.about-facts strong {
+    color: var(--crimson);
+}
+
+/* WORK */
+
+.work {
+    background: var(--charcoal);
+}
+
+.work .section-heading h2 {
+    color: var(--white);
+}
+
+.project-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.project-card,
+.project-image {
+    border-radius: 0;
+}
+
+.project-card {
+    background: #222222;
+}
+
+.project-large {
+    grid-column: span 2;
+}
+
+.project-image,
+.project-large .project-image {
+    height: 330px;
+}
+
+.project-image img {
+    transition: transform 0.7s ease;
+}
+
+.project-card:hover .project-image img {
+    transform: scale(1.08);
+}
+
+.project-info {
+    padding: 18px;
+    border: none;
+}
+
+.project-info h3 {
+    font-size: 20px;
+    text-transform: uppercase;
+}
+
+.project-info p {
+    color: var(--green);
+}
+
+.project-open {
+    background: var(--green);
+    border-radius: 0;
+}
+
+/* FILTER BUTTONS */
+
+.filter-btn {
+    border-radius: 0;
+    border-color: #555;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.filter-btn.active,
+.filter-btn:hover {
+    background: var(--green);
+    border-color: var(--green);
+    color: var(--charcoal);
+}
+
+/* SKILLS */
+
+.skills {
+    background: var(--cream);
+    color: var(--charcoal);
+}
+
+.skills .eyebrow {
+    color: var(--crimson);
+}
+
+.skills .section-heading h2 {
+    color: var(--charcoal);
+}
+
+.skills .section-heading h2 em {
+    color: var(--crimson);
+}
+
+.skills-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.skill-block {
+    background: var(--charcoal);
+    color: var(--white);
+    border: 0;
+    border-bottom: 5px solid var(--green);
+    border-radius: 0;
+    padding: 35px 25px;
+}
+
+.skill-block:nth-child(2) {
+    border-bottom-color: var(--crimson);
+}
+
+.skill-block:nth-child(3) {
+    border-bottom-color: var(--green);
+}
+
+.skill-block:hover {
+    background: #252525;
+}
+
+.skill-block h3 {
+    font-size: 24px;
+    text-transform: uppercase;
+}
+
+.skill-block li {
+    color: #cccccc;
+}
+
+/* CONTACT */
+
+.contact {
+    background: var(--charcoal);
+}
+
+.contact-panel {
+    background: var(--green);
+    color: var(--charcoal);
+    border: 0;
+    padding: 65px;
+}
+
+.contact-panel h2 em {
+    color: var(--crimson);
+}
+
+.contact-copy {
+    color: #26342a;
+}
+
+.contact-details a,
+.contact-details p {
+    color: var(--charcoal);
+    border-color: rgba(0,0,0,0.2);
+}
+
+.contact-details span {
+    color: var(--crimson);
+    font-weight: 800;
+}
+
+/* BUTTONS */
+
+.button-green {
+    background: var(--green);
+    color: var(--charcoal);
+    border: 1px solid var(--green);
+    border-radius: 0;
+    font-weight: 900;
+    text-transform: uppercase;
+}
+
+.button-green:hover {
+    background: var(--crimson);
+    border-color: var(--crimson);
+    color: white;
+}
+
+/* FOOTER */
+
+.site-footer {
+    background: var(--charcoal);
+    border-top: 1px solid #444;
+}
+
+.site-footer p {
+    color: #cccccc;
+}
+
+.back-top {
+    color: var(--green);
+}
+
+/* 3D HOVER EFFECT */
+
+.project-card {
+    perspective: 1000px;
+    transition: transform 0.4s ease;
+}
+
+.project-card:hover {
+    transform: translateY(-8px) rotateX(2deg);
+}
+
+.skill-block {
+    transition: transform 0.4s ease;
+}
+
+.skill-block:hover {
+    transform: translateY(-8px) rotateY(-3deg);
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+
+    .section-pad {
+        padding: 70px 6%;
+    }
+
+    .hero {
+        min-height: auto;
+    }
+
+    .hero h1 {
+        font-size: clamp(55px, 12vw, 80px);
+    }
+
+    .project-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .project-large {
+        grid-column: span 2;
+    }
+
+    .project-image,
+    .project-large .project-image {
+        height: 250px;
+    }
+
+    .skills-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .contact-panel {
+        padding: 35px 25px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .project-grid,
+    .skills-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .project-large {
+        grid-column: span 1;
+    }
+
+    .project-image,
+    .project-large .project-image {
+        height: 280px;
+    }
+
+    .hero h1 {
+        letter-spacing: -3px;
+    }
+
+    .contact-panel {
+        padding: 30px 20px;
+    }
+}
+
+
+
 
