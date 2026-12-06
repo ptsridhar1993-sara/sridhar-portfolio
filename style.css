@@ -209,4 +209,135 @@ html {
     }
 }
 
+/* =====================================
+   CONTINUOUS 3D ANIMATION
+===================================== */
+
+/* HERO IMAGE FLOATING */
+
+.hero-frame {
+    animation: float3D 5s ease-in-out infinite;
+    transform-style: preserve-3d;
+}
+
+@keyframes float3D {
+    0%, 100% {
+        transform: translateY(0px) rotateY(-4deg) rotateX(2deg);
+    }
+
+    50% {
+        transform: translateY(-22px) rotateY(4deg) rotateX(-2deg);
+    }
+}
+
+
+/* HERO ORBIT ROTATION */
+
+.orbit-one {
+    animation: rotateOrbit 18s linear infinite;
+}
+
+.orbit-two {
+    animation: rotateOrbit 25s linear infinite reverse;
+}
+
+@keyframes rotateOrbit {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+
+/* PROJECT CARDS FLOATING */
+
+.project-card {
+    animation: cardFloat 6s ease-in-out infinite;
+}
+
+.project-card:nth-child(even) {
+    animation-delay: 1.5s;
+}
+
+@keyframes cardFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+
+/* GREEN STAMP PULSE */
+
+.hero-stamp {
+    animation: stampPulse 3s ease-in-out infinite;
+}
+
+@keyframes stampPulse {
+    0%, 100% {
+        box-shadow: 8px 8px 0 rgba(163,28,27,0.5);
+    }
+
+    50% {
+        box-shadow: 8px 8px 25px rgba(57,201,90,0.4);
+    }
+}
+
+
+/* SKILL CARDS */
+
+.skill-block {
+    animation: skillFloat 5s ease-in-out infinite;
+}
+
+.skill-block:nth-child(2) {
+    animation-delay: 0.5s;
+}
+
+.skill-block:nth-child(3) {
+    animation-delay: 1s;
+}
+
+@keyframes skillFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+
+/* MOBILE OPTIMIZATION */
+
+@media (max-width: 768px) {
+    .hero-frame {
+        animation: float3D 6s ease-in-out infinite;
+    }
+
+    .project-card,
+    .skill-block {
+        animation: none;
+    }
+}
+
+
+/* RESPECT REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+    }
+}
+
+
 
