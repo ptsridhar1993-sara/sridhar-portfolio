@@ -1867,4 +1867,118 @@ body {
     border-color: #BCE034 !important;
 }
 
+/* ===== SRIDHAR PREMIUM COLOUR BLEND ===== */
+
+:root {
+    --charcoal: #111514;
+    --green: #BCE034;
+    --cream: #F2EFEA;
+    --crimson: #A31C1B;
+}
+
+/* Smooth colour transitions */
+
+body {
+    background: var(--charcoal);
+}
+
+/* Premium hero background */
+
+.hero {
+    background:
+        radial-gradient(
+            circle at 85% 30%,
+            rgba(188,224,52,0.12),
+            transparent 35%
+        ),
+        #111514;
+}
+
+/* Green typography */
+
+.hero h1 em,
+.section-heading h2 em {
+    color: var(--green);
+    text-shadow: 0 0 25px rgba(188,224,52,0.12);
+}
+
+/* Cream section */
+
+.about,
+.skills {
+    background:
+        linear-gradient(
+            135deg,
+            #F2EFEA 0%,
+            #E9E7DD 100%
+        );
+    color: #111514;
+}
+
+/* Project cards */
+
+.project-card {
+    background: linear-gradient(
+        145deg,
+        #252925,
+        #111514
+    );
+    border: 1px solid rgba(188,224,52,0.12);
+    transition: all .45s ease;
+}
+
+.project-card:hover {
+    border-color: var(--green);
+    box-shadow: 0 20px 45px rgba(188,224,52,0.12);
+    transform: translateY(-10px);
+}
+
+/* Skill cards */
+
+.skill-block {
+    background: linear-gradient(
+        145deg,
+        #292d27,
+        #111514
+    );
+    border-bottom: 4px solid var(--green);
+}
+
+/* Green buttons */
+
+.button-green {
+    background: var(--green);
+    color: var(--charcoal);
+    box-shadow: 0 5px 20px rgba(188,224,52,0.15);
+}
+
+.button-green:hover {
+    background: var(--crimson);
+    color: white;
+}
+
+/* Contact section */
+
+.contact-panel {
+    background:
+        radial-gradient(
+            circle at 90% 10%,
+            rgba(255,255,255,0.22),
+            transparent 30%
+        ),
+        var(--green);
+}
+
+/* Small red accent */
+
+.hero-stamp {
+    box-shadow: 7px 7px 0 var(--crimson);
+}
+
+/* Smooth section appearance */
+
+section {
+    scroll-margin-top: 80px;
+}
+
 
