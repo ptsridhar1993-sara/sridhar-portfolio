@@ -1,0 +1,37 @@
+@media (max-width: 900px) {
+  .hero { min-height:auto; grid-template-columns:1fr; padding-top:75px; padding-bottom:90px; }
+  .hero-art { min-height:480px; margin-top:30px; }
+  .hero-frame { width:min(75%,430px); }
+  .about-grid { gap:7%; }
+  .project-image { height:260px; }.project-large .project-image { height:350px; }
+  .about-facts { gap:28px; }
+}
+@media (max-width: 640px) {
+  .site-header { height:70px; }
+  .menu-toggle { display:flex; flex-direction:column; gap:6px; border:0; background:transparent; padding:10px; }
+  .menu-toggle span { display:block; width:23px; height:1px; background:var(--paper); }
+  .main-nav { display:none; position:absolute; top:69px; left:0; right:0; padding:24px; background:#202020; border-bottom:1px solid var(--line); flex-direction:column; align-items:stretch; gap:22px; }
+  .main-nav.open { display:flex; }
+  .nav-contact { text-align:center; }
+  .hero { padding-top:60px; }
+  .hero h1 { font-size:clamp(58px,16vw,88px); }
+  .hero-intro { font-size:13px; }
+  .hero-meta { flex-wrap:wrap; gap:12px; margin-top:40px; }
+  .hero-art { min-height:370px; }
+  .hero-frame { height:315px; width:78%; }
+  .hero-orbit.orbit-one { width:350px; height:350px; }.hero-orbit.orbit-two { width:390px; height:390px; }
+  .hero-stamp { width:90px; height:90px; right:-23px; }.hero-stamp strong { font-size:18px; }
+  .hero-side-note { display:none; }
+  .about,.work,.skills,.contact { padding-top:78px; padding-bottom:82px; }
+  .about-grid,.contact-panel { grid-template-columns:1fr; gap:35px; margin-top:40px; }
+  .profile-image { max-width:100%; }
+  .about-facts { justify-content:space-between; gap:12px; }.about-facts strong { font-size:30px; }.about-facts small { font-size:8px; }
+  .work-heading { display:block; }.section-note { margin-top:25px; }
+  .filter-bar { margin-top:35px; gap:6px; }.filter-btn { padding:9px 11px; font-size:9px; }
+  .project-grid { grid-template-columns:1fr; gap:32px; }.project-large { grid-column:auto; }
+  .project-image,.project-large .project-image { height:auto; aspect-ratio:1.15; }
+  .video-placeholder { height:250px; }
+  .skills-grid { grid-template-columns:1fr; gap:15px; margin-top:40px; }.skill-block { padding-bottom:20px; }
+  .contact-panel { padding:28px 22px; }
+  .site-footer { grid-template-columns:1fr 1fr; }.site-footer p { grid-column:1/-1; grid-row:2; text-align:left; }.back-top { grid-column:2; grid-row:1; }.site-footer small { grid-row:3; }
+}
