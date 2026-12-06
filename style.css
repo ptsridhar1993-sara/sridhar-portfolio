@@ -85,3 +85,128 @@ h1 em, h2 em { color:var(--green); font-family:var(--serif); font-weight:600; le
 .contact-details { display:flex; flex-direction:column; justify-content:center; gap:23px; }.contact-details a,.contact-details p { font-size:13px; margin:0; padding-bottom:17px; border-bottom:1px solid var(--line); overflow-wrap:anywhere; }.contact-details span { display:block; color:var(--green); font-size:9px; letter-spacing:.15em; text-transform:uppercase; margin-bottom:8px; }
 .site-footer { padding:30px max(6vw,24px); border-top:1px solid var(--line); display:grid; grid-template-columns:1fr 1.5fr 1fr; align-items:center; gap:20px; }.site-footer p { color:#888; font-size:10px; text-align:center; }.back-top { justify-self:end; color:var(--green); font-size:9px; letter-spacing:.15em; }.site-footer small { grid-column:1/-1; color:#666; font-size:9px; border-top:1px solid var(--line); padding-top:20px; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior:auto; } *,*::before,*::after { transition:none !important; } }
+
+/* =====================================
+   SRIDHAR PORTFOLIO - 3D EFFECTS
+===================================== */
+
+html {
+    perspective: 1200px;
+}
+
+.hero-art {
+    perspective: 1000px;
+}
+
+.hero-frame {
+    transform-style: preserve-3d;
+    transition: transform 0.6s ease, box-shadow 0.6s ease;
+
+    box-shadow:
+        15px 20px 50px rgba(0,0,0,0.5),
+        -5px -5px 30px rgba(57,201,90,0.08);
+}
+
+.hero-frame:hover {
+    transform: rotateY(-8deg) rotateX(5deg) translateZ(20px);
+
+    box-shadow:
+        20px 30px 60px rgba(0,0,0,0.6),
+        0 0 30px rgba(57,201,90,0.2);
+}
+
+
+/* 3D PROJECT CARDS */
+
+.project-card {
+    perspective: 1000px;
+    transform-style: preserve-3d;
+
+    transition: transform 0.4s ease;
+}
+
+.project-card:hover {
+    transform: translateY(-10px) rotateX(2deg);
+}
+
+.project-image {
+    transform-style: preserve-3d;
+
+    box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+
+    transition: box-shadow 0.4s ease;
+}
+
+.project-card:hover .project-image {
+    box-shadow: 0 25px 45px rgba(57,201,90,0.15);
+}
+
+
+/* 3D SKILL BLOCKS */
+
+.skill-block {
+    transform-style: preserve-3d;
+    perspective: 800px;
+
+    transition: transform 0.4s ease,
+                box-shadow 0.4s ease;
+}
+
+.skill-block:hover {
+    transform: translateY(-10px) rotateX(4deg) rotateY(-3deg);
+
+    box-shadow: 12px 18px 30px rgba(0,0,0,0.3);
+}
+
+
+/* 3D BUTTON EFFECT */
+
+.button {
+    transform: translateZ(0);
+
+    box-shadow: 0 5px 0 rgba(0,0,0,0.25);
+
+    transition: all 0.3s ease;
+}
+
+.button:hover {
+    transform: translateY(-5px) translateZ(15px);
+
+    box-shadow: 0 10px 20px rgba(57,201,90,0.2);
+}
+
+
+/* GREEN GLOW */
+
+.brand-mark {
+    box-shadow: 0 0 20px rgba(57,201,90,0.25);
+}
+
+.hero-stamp {
+    box-shadow: 8px 8px 0 rgba(163,28,27,0.6);
+}
+
+
+/* MOBILE PERFORMANCE */
+
+@media (max-width: 768px) {
+    .hero-frame:hover,
+    .project-card:hover,
+    .skill-block:hover {
+        transform: none;
+    }
+}
+
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+}
+
+
