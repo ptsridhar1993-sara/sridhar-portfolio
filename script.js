@@ -256,3 +256,136 @@ console.log("Welcome to my creative portfolio!");
 /* ==========================================
    END OF JAVASCRIPT
 ========================================== */
+
+/* ==========================================
+   SRIDHAR PORTFOLIO
+   3D SCROLL ANIMATION
+========================================== */
+
+document.addEventListener("DOMContentLoaded", () => {
+
+    // SCROLL PROGRESS BAR
+
+    const progress = document.createElement("div");
+    progress.className = "scroll-progress";
+    document.body.appendChild(progress);
+
+
+    // SELECT ELEMENTS
+
+    const revealElements = document.querySelectorAll(
+        ".section-heading, .about-content, " +
+        ".profile-image, .project-card, " +
+        ".skill-block, .contact-panel, " +
+        ".hero-intro, .hero-meta, .hero-actions"
+    );
+
+    revealElements.forEach((element, index) => {
+
+        element.classList.add("reveal-3d");
+
+        // Stagger animation
+
+        if (
+            element.classList.contains("project-card") ||
+            element.classList.contains("skill-block")
+        ) {
+            element.style.transitionDelay =
+                `${(index % 3) * 120}ms`;
+        }
+    });
+
+
+    // LEFT AND RIGHT ENTRANCE
+
+    document.querySelectorAll(".profile-image").forEach(el => {
+        el.classList.remove("reveal-3d");
+        el.classList.add("reveal-left");
+    });
+
+    document.querySelectorAll(".about-content").forEach(el => {
+        el.classList.remove("reveal-3d");
+        el.classList.add("reveal-right");
+    });
+
+
+    // INTERSECTION OBSERVER
+
+    const observer = new IntersectionObserver(
+        (entries) => {
+
+            entries.forEach(entry => {
+
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("is-visible");
+
+                    observer.unobserve(entry.target);
+                }
+
+            });
+
+        },
+        {
+            threshold: 0.12,
+            rootMargin: "0px 0px -40px 0px"
+        }
+    );
+
+    document.querySelectorAll(
+        ".reveal-3d, .reveal-left, .reveal-right"
+    ).forEach(element => {
+        observer.observe(element);
+    });
+
+
+    // SCROLL PROGRESS
+
+    let ticking = false;
+
+    function updateScroll() {
+
+        const scrollTop = window.scrollY;
+
+        const scrollHeight =
+            document.documentElement.scrollHeight -
+            window.innerHeight;
+
+        const percentage = scrollHeight > 0
+            ? (scrollTop / scrollHeight) * 100
+            : 0;
+
+        progress.style.width = percentage + "%";
+
+
+        // HERO 3D PARALLAX
+
+        const heroFrame = document.querySelector(".hero-frame");
+
+        if (heroFrame && scrollTop < window.innerHeight) {
+
+            const movement = scrollTop * 0.16;
+            const rotation = scrollTop * 0.008;
+
+            heroFrame.style.transform =
+                `translate3d(0, ${movement}px, 0)
+                 rotateY(${-5 + rotation}deg)
+                 rotateX(${3 - rotation}deg)`;
+        }
+
+        ticking = false;
+    }
+
+
+    window.addEventListener("scroll", () => {
+
+        if (!ticking) {
+            window.requestAnimationFrame(updateScroll);
+            ticking = true;
+        }
+
+    }, { passive: true });
+
+
+    updateScroll();
+
+});
