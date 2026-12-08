@@ -2212,4 +2212,265 @@ section {
     }
 }
 
+/* ==========================================
+   SRIDHAR PORTFOLIO
+   PREMIUM 3D ANIMATION SYSTEM
+========================================== */
+
+/* GLOBAL 3D SETTINGS */
+
+.site-shell {
+    perspective: 1400px;
+    transform-style: preserve-3d;
+}
+
+.hero-art,
+.hero-frame,
+.project-card,
+.skill-block {
+    transform-style: preserve-3d;
+}
+
+/* SCROLL PROGRESS */
+
+.scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 3px;
+    background: #39c95a;
+    z-index: 99999;
+    box-shadow: 0 0 12px rgba(57, 201, 90, 0.65);
+    pointer-events: none;
+}
+
+/* 3D SCROLL REVEAL */
+
+.reveal-3d,
+.reveal-left,
+.reveal-right {
+    opacity: 0;
+    transition:
+        opacity 0.85s ease,
+        transform 0.95s cubic-bezier(.2, .75, .25, 1);
+    transition-delay: var(--reveal-delay, 0ms);
+    will-change: opacity, transform;
+}
+
+.reveal-3d {
+    transform: perspective(1000px)
+               translateY(65px)
+               rotateX(12deg)
+               scale(.96);
+    transform-origin: center bottom;
+}
+
+.reveal-left {
+    transform: perspective(1000px)
+               translateX(-85px)
+               rotateY(16deg);
+}
+
+.reveal-right {
+    transform: perspective(1000px)
+               translateX(85px)
+               rotateY(-16deg);
+}
+
+.reveal-3d.is-visible,
+.reveal-left.is-visible,
+.reveal-right.is-visible {
+    opacity: 1;
+    transform: perspective(1000px)
+               translate3d(0, 0, 0)
+               rotateX(0)
+               rotateY(0)
+               scale(1);
+}
+
+/* HERO 3D FRAME */
+
+.hero-art {
+    perspective: 1200px;
+}
+
+.hero-frame {
+    transform:
+        translate3d(0, var(--hero-shift, 0px), 0)
+        rotateX(var(--hero-rotate-x, 3deg))
+        rotateY(var(--hero-rotate-y, -5deg));
+    transform-origin: center center;
+    transition: box-shadow .4s ease;
+    box-shadow:
+        0 30px 70px rgba(0, 0, 0, .4),
+        0 0 35px rgba(57, 201, 90, .08);
+}
+
+.hero-frame img {
+    transition: transform .7s ease;
+}
+
+.hero-frame:hover img {
+    transform: scale(1.045);
+}
+
+.hero-stamp {
+    transform: translateZ(45px);
+}
+
+/* FLOATING ORBITS */
+
+.hero-orbit.orbit-one {
+    animation: orbitFloat 8s ease-in-out infinite;
+    transform: translateZ(-30px);
+}
+
+.hero-orbit.orbit-two {
+    animation: orbitFloat 11s ease-in-out infinite reverse;
+    transform: translateZ(-50px);
+}
+
+@keyframes orbitFloat {
+    0%, 100% {
+        translate: 0 0;
+    }
+    50% {
+        translate: 0 -18px;
+    }
+}
+
+/* PROJECT CARD 3D */
+
+.project-card {
+    --card-rotate-x: 0deg;
+    --card-rotate-y: 0deg;
+
+    transition:
+        transform .25s ease,
+        opacity .5s ease,
+        box-shadow .35s ease;
+    transform:
+        perspective(1100px)
+        rotateX(var(--card-rotate-x))
+        rotateY(var(--card-rotate-y));
+    transform-origin: center center;
+    will-change: transform;
+}
+
+.project-card:hover {
+    box-shadow:
+        0 25px 55px rgba(0, 0, 0, .3),
+        0 0 25px rgba(57, 201, 90, .09);
+}
+
+.project-image {
+    overflow: hidden;
+}
+
+.project-image img {
+    transition:
+        transform .75s cubic-bezier(.2, .7, .2, 1),
+        filter .5s ease;
+}
+
+.project-card:hover .project-image img {
+    transform: scale(1.09);
+    filter: brightness(1.08);
+}
+
+.project-open {
+    transform: translateZ(35px);
+}
+
+/* SKILL CARD 3D */
+
+.skill-block {
+    transition:
+        transform .45s ease,
+        box-shadow .45s ease;
+    transform: perspective(900px) translateZ(0);
+}
+
+.skill-block:hover {
+    transform: perspective(900px)
+               translateY(-10px)
+               rotateX(4deg)
+               translateZ(15px);
+    box-shadow: 0 25px 50px rgba(0, 0, 0, .25);
+}
+
+/* BUTTON DEPTH */
+
+.button,
+.filter-btn,
+.nav-contact {
+    transition:
+        transform .3s ease,
+        box-shadow .3s ease;
+}
+
+.button:hover,
+.filter-btn:hover,
+.nav-contact:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(57, 201, 90, .16);
+}
+
+/* CONTACT PANEL */
+
+.contact-panel {
+    transform-style: preserve-3d;
+}
+
+.contact-details a {
+    transition: transform .3s ease, color .3s ease;
+}
+
+.contact-details a:hover {
+    transform: translateX(8px);
+}
+
+/* RESPONSIVE 3D */
+
+@media (max-width: 768px) {
+    .project-card,
+    .skill-block {
+        transform: none !important;
+    }
+
+    .hero-frame {
+        transform:
+            translate3d(0, var(--hero-shift, 0px), 0)
+            rotateX(0deg)
+            rotateY(0deg);
+    }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    .reveal-3d,
+    .reveal-left,
+    .reveal-right {
+        opacity: 1;
+        transform: none;
+    }
+
+    .project-card,
+    .hero-frame,
+    .skill-block {
+        transform: none !important;
+    }
+}
+
 
