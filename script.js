@@ -1,126 +1,130 @@
 
 /* ==========================================
    SRIDHAR PORTFOLIO
-   MAIN JAVASCRIPT
+   PREMIUM INTERACTIVE 3D JAVASCRIPT
 ========================================== */
 
+document.addEventListener("DOMContentLoaded", () => {
 
-/* ==========================================
-   1. AUTOMATIC COPYRIGHT YEAR
-========================================== */
+    const reducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    ).matches;
 
-const yearElement = document.getElementById("year");
+    /* 1. COPYRIGHT YEAR */
 
-if (yearElement) {
-    yearElement.textContent = new Date().getFullYear();
-}
+    const yearElement = document.getElementById("year");
 
-
-/* ==========================================
-   2. MOBILE NAVIGATION
-========================================== */
-
-const menuToggle = document.getElementById("menuToggle");
-const mainNav = document.getElementById("mainNav");
-
-if (menuToggle && mainNav) {
-
-    menuToggle.addEventListener("click", function () {
-
-        mainNav.classList.toggle("active");
-
-        const isOpen = mainNav.classList.contains("active");
-
-        menuToggle.setAttribute("aria-expanded", isOpen);
-
-    });
+    if (yearElement) {
+        yearElement.textContent = new Date().getFullYear();
+    }
 
 
-    // Close menu after clicking a navigation link
+    /* 2. MOBILE NAVIGATION */
 
-    const navLinks = mainNav.querySelectorAll("a");
+    const menuToggle = document.getElementById("menuToggle");
+    const mainNav = document.getElementById("mainNav");
 
-    navLinks.forEach(function (link) {
+    if (menuToggle && mainNav) {
 
-        link.addEventListener("click", function () {
+        menuToggle.addEventListener("click", () => {
 
-            mainNav.classList.remove("active");
+            const isOpen = mainNav.classList.toggle("active");
 
-            menuToggle.setAttribute("aria-expanded", "false");
+            menuToggle.setAttribute(
+                "aria-expanded",
+                String(isOpen)
+            );
 
         });
 
-    });
+        mainNav.querySelectorAll("a").forEach(link => {
 
+            link.addEventListener("click", () => {
 
-    // Close menu when clicking outside
+                mainNav.classList.remove("active");
 
-    document.addEventListener("click", function (event) {
+                menuToggle.setAttribute(
+                    "aria-expanded",
+                    "false"
+                );
 
-        const clickedInsideMenu = mainNav.contains(event.target);
-        const clickedToggle = menuToggle.contains(event.target);
-
-        if (!clickedInsideMenu && !clickedToggle) {
-
-            mainNav.classList.remove("active");
-
-            menuToggle.setAttribute("aria-expanded", "false");
-
-        }
-
-    });
-
-}
-
-
-/* ==========================================
-   3. PORTFOLIO CATEGORY FILTER
-========================================== */
-
-const filterButtons = document.querySelectorAll(".filter-btn");
-
-const projectCards = document.querySelectorAll(".project-card");
-
-
-filterButtons.forEach(function (button) {
-
-    button.addEventListener("click", function () {
-
-        // Remove active class from all buttons
-
-        filterButtons.forEach(function (btn) {
-
-            btn.classList.remove("active");
+            });
 
         });
 
-
-        // Add active class to selected button
-
-        button.classList.add("active");
-
-
-        // Get selected category
-
-        const selectedCategory = button.getAttribute("data-filter");
-
-
-        // Filter portfolio projects
-
-        projectCards.forEach(function (card) {
-
-            const projectCategory = card.getAttribute("data-category");
+        document.addEventListener("click", event => {
 
             if (
-                selectedCategory === "all" ||
-                selectedCategory === projectCategory
+                !mainNav.contains(event.target) &&
+                !menuToggle.contains(event.target)
             ) {
 
-                card.classList.remove("hide");
+                mainNav.classList.remove("active");
 
-            } else {
+                menuToggle.setAttribute(
+                    "aria-expanded",
+                    "false"
+                );
 
-                card.classList.add("hide");
+            }
+
+        });
+
+    }
+
+
+    /* 3. PORTFOLIO CATEGORY FILTER */
+
+    const filterButtons = document.querySelectorAll(".filter-btn");
+    const projectCards = document.querySelectorAll(".project-card");
+
+    filterButtons.forEach(button => {
+
+        button.addEventListener("click", () => {
+
+            const selectedFilter = button.dataset.filter;
+
+            filterButtons.forEach(item => {
+                item.classList.remove("active");
+            });
+
+            button.classList.add("active");
+
+            projectCards.forEach(card => {
+
+                const shouldShow =
+                    selectedFilter === "all" ||
+                    card.dataset.category === selectedFilter;
+
+                card.hidden = !shouldShow;
+
+            });
+
+        });
+
+    });
+
+
+    /* 4. SMOOTH SCROLL */
+
+    document.querySelectorAll('a[href^="#"]').forEach(link => {
+
+        link.addEventListener("click", event => {
+
+            const targetId = link.getAttribute("href");
+
+            if (!targetId || targetId === "#") return;
+
+            const target = document.querySelector(targetId);
+
+            if (target) {
+
+                event.preventDefault();
+
+                target.scrollIntoView({
+                    behavior: reducedMotion ? "auto" : "smooth",
+                    block: "start"
+                });
 
             }
 
@@ -128,73 +132,27 @@ filterButtons.forEach(function (button) {
 
     });
 
-});
 
+    /* 5. NAVIGATION ACTIVE STATE */
 
-/* ==========================================
-   4. SMOOTH SCROLL NAVIGATION
-========================================== */
+    const sections = document.querySelectorAll("main section[id]");
+    const navigationLinks = document.querySelectorAll(".main-nav a");
 
-const internalLinks = document.querySelectorAll('a[href^="#"]');
+    if ("IntersectionObserver" in window) {
 
-internalLinks.forEach(function (link) {
+        const navObserver = new IntersectionObserver(entries => {
 
-    link.addEventListener("click", function (event) {
-
-        const targetId = link.getAttribute("href");
-
-        if (!targetId || targetId === "#") {
-            return;
-        }
-
-        const targetSection = document.querySelector(targetId);
-
-        if (targetSection) {
-
-            event.preventDefault();
-
-            targetSection.scrollIntoView({
-                behavior: "smooth",
-                block: "start"
-            });
-
-        }
-
-    });
-
-});
-
-
-/* ==========================================
-   5. NAVIGATION ACTIVE STATE
-========================================== */
-
-const sections = document.querySelectorAll("main section[id]");
-
-const navigationLinks = document.querySelectorAll(".main-nav a");
-
-if ("IntersectionObserver" in window) {
-
-    const sectionObserver = new IntersectionObserver(
-
-        function (entries) {
-
-            entries.forEach(function (entry) {
+            entries.forEach(entry => {
 
                 if (entry.isIntersecting) {
 
-                    navigationLinks.forEach(function (link) {
+                    navigationLinks.forEach(link => {
 
-                        link.classList.remove("nav-active");
-
-                        if (
+                        link.classList.toggle(
+                            "nav-active",
                             link.getAttribute("href") ===
                             "#" + entry.target.id
-                        ) {
-
-                            link.classList.add("nav-active");
-
-                        }
+                        );
 
                     });
 
@@ -202,149 +160,175 @@ if ("IntersectionObserver" in window) {
 
             });
 
-        },
-
-        {
-            root: null,
+        }, {
             threshold: 0,
             rootMargin: "-25% 0px -65% 0px"
-        }
+        });
 
-    );
+        sections.forEach(section => navObserver.observe(section));
 
-
-    sections.forEach(function (section) {
-
-        sectionObserver.observe(section);
-
-    });
-
-}
+    }
 
 
-/* ==========================================
-   6. PORTFOLIO IMAGE LOADING
-========================================== */
-
-const portfolioImages = document.querySelectorAll(
-    ".project-image img, .hero-frame img, .profile-image img"
-);
-
-portfolioImages.forEach(function (image) {
-
-    image.addEventListener("error", function () {
-
-        console.warn("Image not found:", image.src);
-
-    });
-
-});
-
-
-/* ==========================================
-   7. CONSOLE MESSAGE
-========================================== */
-
-console.log(
-    "%c SRIDHAR PORTFOLIO ",
-    "background:#39c95a;color:#171717;padding:10px;font-weight:bold;"
-);
-
-console.log("Welcome to my creative portfolio!");
-
-
-/* ==========================================
-   END OF JAVASCRIPT
-========================================== */
-
-/* ==========================================
-   SRIDHAR PORTFOLIO
-   3D SCROLL ANIMATION
-========================================== */
-
-document.addEventListener("DOMContentLoaded", () => {
-
-    // SCROLL PROGRESS BAR
-
-    const progress = document.createElement("div");
-    progress.className = "scroll-progress";
-    document.body.appendChild(progress);
-
-
-    // SELECT ELEMENTS
+    /* 6. 3D SCROLL REVEAL */
 
     const revealElements = document.querySelectorAll(
-        ".section-heading, .about-content, " +
-        ".profile-image, .project-card, " +
-        ".skill-block, .contact-panel, " +
-        ".hero-intro, .hero-meta, .hero-actions"
+        ".section-heading, " +
+        ".about-content, " +
+        ".profile-image, " +
+        ".project-card, " +
+        ".skill-block, " +
+        ".contact-panel, " +
+        ".hero-intro, " +
+        ".hero-meta, " +
+        ".hero-actions"
     );
 
-    revealElements.forEach((element, index) => {
+    if (reducedMotion) {
 
-        element.classList.add("reveal-3d");
+        revealElements.forEach(element => {
+            element.classList.add("is-visible");
+        });
 
-        // Stagger animation
+    } else if ("IntersectionObserver" in window) {
 
-        if (
-            element.classList.contains("project-card") ||
-            element.classList.contains("skill-block")
-        ) {
-            element.style.transitionDelay =
-                `${(index % 3) * 120}ms`;
-        }
-    });
+        revealElements.forEach((element, index) => {
 
+            element.classList.add("reveal-3d");
 
-    // LEFT AND RIGHT ENTRANCE
+            if (
+                element.classList.contains("project-card") ||
+                element.classList.contains("skill-block")
+            ) {
 
-    document.querySelectorAll(".profile-image").forEach(el => {
-        el.classList.remove("reveal-3d");
-        el.classList.add("reveal-left");
-    });
+                element.style.setProperty(
+                    "--reveal-delay",
+                    `${(index % 3) * 100}ms`
+                );
 
-    document.querySelectorAll(".about-content").forEach(el => {
-        el.classList.remove("reveal-3d");
-        el.classList.add("reveal-right");
-    });
+            }
+
+        });
 
 
-    // INTERSECTION OBSERVER
+        // About image comes from left
 
-    const observer = new IntersectionObserver(
-        (entries) => {
+        document.querySelectorAll(".profile-image").forEach(element => {
+
+            element.classList.remove("reveal-3d");
+            element.classList.add("reveal-left");
+
+        });
+
+
+        // About content comes from right
+
+        document.querySelectorAll(".about-content").forEach(element => {
+
+            element.classList.remove("reveal-3d");
+            element.classList.add("reveal-right");
+
+        });
+
+
+        const revealObserver = new IntersectionObserver(entries => {
 
             entries.forEach(entry => {
 
                 if (entry.isIntersecting) {
+
                     entry.target.classList.add("is-visible");
 
-                    observer.unobserve(entry.target);
+                    revealObserver.unobserve(entry.target);
+
                 }
 
             });
 
-        },
-        {
+        }, {
             threshold: 0.12,
             rootMargin: "0px 0px -40px 0px"
-        }
-    );
-
-    document.querySelectorAll(
-        ".reveal-3d, .reveal-left, .reveal-right"
-    ).forEach(element => {
-        observer.observe(element);
-    });
+        });
 
 
-    // SCROLL PROGRESS
+        document.querySelectorAll(
+            ".reveal-3d, .reveal-left, .reveal-right"
+        ).forEach(element => {
+
+            revealObserver.observe(element);
+
+        });
+
+    } else {
+
+        revealElements.forEach(element => {
+            element.classList.add("is-visible");
+        });
+
+    }
+
+
+    /* 7. 3D PROJECT CARD MOUSE TILT */
+
+    const finePointer = window.matchMedia(
+        "(hover: hover) and (pointer: fine)"
+    ).matches;
+
+    if (!reducedMotion && finePointer) {
+
+        projectCards.forEach(card => {
+
+            card.addEventListener("pointermove", event => {
+
+                const rect = card.getBoundingClientRect();
+
+                const x = event.clientX - rect.left;
+                const y = event.clientY - rect.top;
+
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+
+                const rotateY =
+                    ((x - centerX) / centerX) * 5;
+
+                const rotateX =
+                    ((centerY - y) / centerY) * 5;
+
+                card.style.setProperty(
+                    "--card-rotate-x",
+                    `${rotateX}deg`
+                );
+
+                card.style.setProperty(
+                    "--card-rotate-y",
+                    `${rotateY}deg`
+                );
+
+            });
+
+            card.addEventListener("pointerleave", () => {
+
+                card.style.setProperty("--card-rotate-x", "0deg");
+                card.style.setProperty("--card-rotate-y", "0deg");
+
+            });
+
+        });
+
+    }
+
+
+    /* 8. HERO 3D SCROLL PARALLAX */
+
+    const heroFrame = document.querySelector(".hero-frame");
 
     let ticking = false;
 
     function updateScroll() {
 
         const scrollTop = window.scrollY;
+
+        // Scroll progress
 
         const scrollHeight =
             document.documentElement.scrollHeight -
@@ -354,38 +338,91 @@ document.addEventListener("DOMContentLoaded", () => {
             ? (scrollTop / scrollHeight) * 100
             : 0;
 
-        progress.style.width = percentage + "%";
+        if (progress) {
+            progress.style.width = percentage + "%";
+        }
 
 
-        // HERO 3D PARALLAX
+        // Hero perspective movement
 
-        const heroFrame = document.querySelector(".hero-frame");
+        if (heroFrame && !reducedMotion) {
 
-        if (heroFrame && scrollTop < window.innerHeight) {
+            const movement = Math.min(scrollTop * 0.12, 75);
+            const rotation = Math.min(scrollTop * 0.006, 5);
 
-            const movement = scrollTop * 0.16;
-            const rotation = scrollTop * 0.008;
+            heroFrame.style.setProperty(
+                "--hero-shift",
+                `${movement}px`
+            );
 
-            heroFrame.style.transform =
-                `translate3d(0, ${movement}px, 0)
-                 rotateY(${-5 + rotation}deg)
-                 rotateX(${3 - rotation}deg)`;
+            heroFrame.style.setProperty(
+                "--hero-rotate-y",
+                `${-5 + rotation}deg`
+            );
+
+            heroFrame.style.setProperty(
+                "--hero-rotate-x",
+                `${3 - rotation}deg`
+            );
+
         }
 
         ticking = false;
+
     }
 
 
-    window.addEventListener("scroll", () => {
+    /* 9. SCROLL PROGRESS BAR */
 
-        if (!ticking) {
-            window.requestAnimationFrame(updateScroll);
-            ticking = true;
-        }
+    const progress = document.createElement("div");
 
-    }, { passive: true });
+    progress.className = "scroll-progress";
+
+    document.body.appendChild(progress);
+
+
+    if (!reducedMotion) {
+
+        window.addEventListener("scroll", () => {
+
+            if (!ticking) {
+
+                window.requestAnimationFrame(updateScroll);
+
+                ticking = true;
+
+            }
+
+        }, { passive: true });
+
+    }
 
 
     updateScroll();
+
+
+    /* 10. IMAGE ERROR CHECK */
+
+    document.querySelectorAll(
+        ".project-image img, .hero-frame img, .profile-image img"
+    ).forEach(image => {
+
+        image.addEventListener("error", () => {
+
+            console.warn("Image not found:", image.src);
+
+        });
+
+    });
+
+
+    /* 11. CONSOLE MESSAGE */
+
+    console.log(
+        "%c SRIDHAR PORTFOLIO ",
+        "background:#39c95a;color:#171717;padding:10px;font-weight:bold;"
+    );
+
+    console.log("Welcome to my creative portfolio!");
 
 });
