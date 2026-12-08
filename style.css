@@ -2749,5 +2749,13 @@ body:has(:active) .lightning-bolt {
 
 }
 
+/* FIX: BRING RAIN ABOVE WEBSITE CONTENT */
+.rain-stage {
+    position: fixed !important;
+    inset: 0 !important;
+    z-index: 9999 !important;
+    pointer-events: none !important;
+}
+
 
 
